@@ -6,6 +6,7 @@ import 'package:flutter_mvvm/views/movie_detail_view.dart';
 import 'package:flutter_mvvm/views/movie_view.dart';
 import 'package:flutter_mvvm/routes/app_routes.dart';
 import 'package:get/get.dart';
+import 'package:flutter_mvvm/domain/use_cases/movie_recommendation_usecase.dart';
 
 class AppPages {
   static final pages = [
@@ -29,7 +30,14 @@ class AppPages {
       page: () => MovieDetailView(),
       binding: BindingsBuilder(() {
         Get.lazyPut(
-          () => MovieDetailController(repository: Get.find<MovieRepository>()),
+          () => MovieRecommendationUsecase(
+            repository: Get.find<MovieRepository>(),
+          ),
+        );
+        Get.lazyPut(
+          () => MovieDetailController(
+            useCase: Get.find<MovieRecommendationUsecase>(),
+          ),
         );
       }),
     ),
